@@ -100,9 +100,19 @@ def test_local_providers_do_not_replace_global_providers(telemetry: Telemetry) -
 def test_each_capture_is_empty(iteration: int, telemetry: Telemetry) -> None:
     assert telemetry.capture.get_finished_spans() == []
     assert telemetry.capture.get_finished_logs() == []
+    assert telemetry.capture.get_metrics_data() == []
     with telemetry.tracing.get_tracer("example").start_as_current_span(str(iteration)):
-        pass
-    assert len(telemetry.capture.get_finished_spans()) == 1
+        telemetry.logging.get_logger("example").emit(body=str(iteration))
+    telemetry.metrics.get_meter("example").create_counter("requests").add(1)
+    assert [span.name for span in telemetry.capture.get_finished_spans()] == [
+        str(iteration)
+    ]
+    assert [log.body for log in telemetry.capture.get_finished_logs()] == [
+        str(iteration)
+    ]
+    point = capture.get_metric_point(telemetry.capture.get_metrics_data(), "requests")
+    assert isinstance(point, metrics.NumberDataPoint)
+    assert point.value == 1
 
 
 def test_log_wrapper_accepts_structural_records() -> None:

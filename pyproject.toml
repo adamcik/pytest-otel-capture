@@ -38,6 +38,12 @@ otel-minimum = [
 ]
 otel-latest = [
   { include-group = "checks" },
+  "opentelemetry-sdk==1.46.1",
+  "opentelemetry-instrumentation-logging==0.67b1",
+]
+# Last SDK before the public logging namespaces; exercise fallback imports.
+otel-legacy-logs = [
+  { include-group = "checks" },
   "opentelemetry-sdk==1.45.2",
   "opentelemetry-instrumentation-logging==0.66b2",
 ]
@@ -55,7 +61,13 @@ checks = [
 ]
 
 [tool.uv]
-conflicts = [[{ group = "otel-minimum" }, { group = "otel-latest" }]]
+conflicts = [
+  [
+    { group = "otel-minimum" },
+    { group = "otel-legacy-logs" },
+    { group = "otel-latest" },
+  ],
+]
 
 [build-system]
 requires = ["editables>=0.6,<0.7", "hatch-vcs>=0.5,<0.6", "hatchling>=1.30.1,<2"]
