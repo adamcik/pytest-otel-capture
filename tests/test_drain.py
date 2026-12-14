@@ -2,9 +2,10 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import Event, Lock, current_thread, main_thread
 
 import pytest
-from opentelemetry.sdk import _logs, trace
+from opentelemetry.sdk import trace
 
 import pytest_otel_capture as capture
+from pytest_otel_capture._compat import LoggerProvider
 
 
 @pytest.mark.parametrize("signal", ["spans", "logs"])
@@ -14,7 +15,7 @@ def test_emission_during_drain_is_returned_now_or_next_time(signal: str) -> None
     collected = capture.OTelMocker(logs, spans, capture.InMemoryMetricReader())
     tracing = trace.TracerProvider()
     tracing.add_span_processor(collected.span_processor)
-    logging = _logs.LoggerProvider()
+    logging = LoggerProvider()
     logging.add_log_record_processor(collected.log_processor)
     tracer = tracing.get_tracer("drain")
     logger = logging.get_logger("drain")

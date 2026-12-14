@@ -6,11 +6,11 @@
   ],
   "packageRules": [
     {
-      "description": "Keep the declared minimum fixed for compatibility tests",
+      "description": "Keep the minimum and pre-public-logging regression lanes fixed",
       "matchManagers": ["pep621"],
       "matchDepTypes": ["dependency-groups"],
       "matchPackageNames": ["/^opentelemetry-/"],
-      "matchJsonata": ["managerData.depGroup = 'otel-minimum'"],
+      "matchJsonata": ["managerData.depGroup in ['otel-minimum', 'otel-legacy-logs']"],
       "enabled": false
     },
     {

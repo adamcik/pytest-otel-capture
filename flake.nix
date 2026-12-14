@@ -118,7 +118,7 @@
               ) (throw "Missing ${package} pin in ${group}") dependencyGroups.${group};
             in
             lib.removePrefix prefix dependency;
-          otelVersions = lib.genAttrs [ "otel-minimum" "otel-latest" ] (group: {
+          otelVersions = lib.genAttrs [ "otel-minimum" "otel-legacy-logs" "otel-latest" ] (group: {
             inherit group;
             sdk = pinnedVersion group "opentelemetry-sdk";
             instrumentation = pinnedVersion group "opentelemetry-instrumentation-logging";
@@ -134,7 +134,7 @@
               in
               lib.nameValuePair name (
                 mkCheck venv name ''
-                  python - <<'PY'
+                  python -W error::DeprecationWarning - <<'PY'
                   import importlib.metadata as metadata
                   import sys
                   import pytest_otel_capture as capture

@@ -126,20 +126,24 @@ part of the behavior under test.
 
 ## Compatibility
 
-The flake tests installed packages on Python 3.12, 3.13, and 3.14 against the oldest and
-latest supported OpenTelemetry versions. Exact pins live in the `otel-minimum` and
-`otel-latest` dependency groups in `pyproject.toml`:
+The flake tests installed packages on Python 3.12, 3.13, and 3.14 against the oldest,
+pre-public-logging, and latest OpenTelemetry versions. Exact pins live in the
+`otel-minimum`, `otel-legacy-logs`, and `otel-latest` dependency groups in
+`pyproject.toml`:
 
 | OTel API/SDK | Logging instrumentation |
 | ------------ | ----------------------- |
 | 1.43.0       | 0.64b0                  |
+| 1.45.2       | 0.66b2                  |
 | Latest 1.x   | Matching release        |
 
 The minimum-version lane stays fixed. Renovate groups routine updates to the latest SDK
 and logging instrumentation, including new minor versions. The SDK selects its exact
 matching API; dependency groups do not pin the API independently. Intermediate versions
-need a specific workaround or behavior change to justify a regression lane; none
-currently require one. Security updates retain the shared Renovate policy.
+need a specific workaround or behavior change to justify a regression lane. The fixed
+1.45.2 lane covers fallback imports before logging's public namespaces in 1.46; newer
+versions use `opentelemetry.sdk.logs` and `opentelemetry.sdk.logs.export`. Security
+updates retain the shared Renovate policy.
 
 Runtime dependencies allow `>=1.43,<2` so consumers can install compatible security
 updates, including 1.45.2. The logging instrumentation package is used only in tests;
