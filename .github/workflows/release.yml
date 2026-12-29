@@ -22,6 +22,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Verify uv lockfile cooldown
+        uses: adamcik/nix-tooling/actions/verify-uv-lock@3ed4a85c6a790d573374347dc5619b63c97ef846
       - uses: adamcik/nix-tooling/actions/nix-setup@03474cbd37cedc82f533d69a65cdd23237b5798e
       - run: nix fmt -- --ci
       - run: nix flake check
