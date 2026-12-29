@@ -21,6 +21,14 @@
       "matchJsonata": ["managerData.depGroup = 'otel-latest'"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "OpenTelemetry latest compatibility"
+    },
+    {
+      "description": "uv maintenance has no release timestamp; CI checks each artifact before manual merge",
+      "matchManagers": ["pep621"],
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "matchFileNames": ["/^uv\\.lock$/"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional",
+      "automerge": false
     }
   ]
 }

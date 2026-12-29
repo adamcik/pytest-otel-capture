@@ -61,6 +61,7 @@ checks = [
 ]
 
 [tool.uv]
+exclude-newer = "1 week"
 conflicts = [
   [
     { group = "otel-minimum" },
